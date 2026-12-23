@@ -1,0 +1,26 @@
+name: Dependency scan
+
+# Deliberately not run on push/PR: a newly published advisory would fail unrelated work.
+on:
+  schedule:
+    # Weekly sweep so new advisories are caught even when the dependencies are unchanged.
+    - cron: '43 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  osv:
+    name: OSV-Scanner
+    # Checks direct and transitive dependencies against osv.dev. A finding fails the run
+    # and is listed under Security > Code scanning.
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.8.0
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    with:
+      scan-args: |-
+        --lockfile=client/package-lock.json
+        --lockfile=server/pom.xml

@@ -408,15 +408,16 @@ and CV validation. Use `npm run test:watch` while developing.
 | Docker images | Buildx builds both Dockerfiles (never pushed from CI) |
 
 [`codeql.yml`](.github/workflows/codeql.yml) adds static analysis, and Dependabot keeps
-dependencies current. Runs are cancelled by newer pushes on branches, but `main` builds
-always complete.
+dependencies current. [`dependency-scan.yml`](.github/workflows/dependency-scan.yml) checks the
+npm and Maven dependencies for known vulnerabilities every week (or on demand). CI runs are
+cancelled by newer pushes on branches, but `main` builds always complete.
 
 ## Project layout
 
 ```
 .
 ├── .github/
-│   ├── workflows/       # CI + CodeQL
+│   ├── workflows/       # CI, CodeQL + dependency scan
 │   └── dependabot.yml
 ├── client/              # React + Vite SPA (nginx in production)
 │   └── src/
