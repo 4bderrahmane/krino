@@ -20,8 +20,12 @@ COPY . .
 ENV NODE_ENV=production
 RUN npm run build
 
-# Production image
-FROM nginx:stable-alpine AS production
+# Production image: nginx preconfigured to run without root (unprivileged port, writable
+# pid and temp paths).
+FROM nginxinc/nginx-unprivileged:stable-alpine AS production
+
+# Root only for the build steps below, so the served files stay read-only to nginx.
+USER root
 
 # Remove default nginx static files
 RUN rm -rf /usr/share/nginx/html/*
@@ -32,6 +36,9 @@ COPY --from=builder /app/dist /usr/share/nginx/html
 # Copy custom nginx config to enable SPA routing
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-EXPOSE 80
+EXPOSE 8080
+
+# The image's nginx user; numeric so orchestrators can verify it is not root.
+USER 101
 
 CMD ["nginx", "-g", "daemon off;"]
