@@ -30,6 +30,13 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <!-- Transitive via resend-java, which still pins a version affected by
+                 CVE-2026-59171. Drop this once resend-java ships 20260719 or later. -->
+            <dependency>
+                <groupId>org.json</groupId>
+                <artifactId>json</artifactId>
+                <version>20260719</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
