@@ -57,7 +57,7 @@ const OfferFiltersPanel: React.FC<OfferFiltersPanelProps> = ({
                             checked={selected.includes(value)}
                             onChange={() => apply(toggle(selected, value))}
                         />
-                        <span>{t(`${ns}.${value}`)}</span>
+                        <span>{t(`${ns}.${value as string}`)}</span>
                     </label>
                 ))}
             </div>
