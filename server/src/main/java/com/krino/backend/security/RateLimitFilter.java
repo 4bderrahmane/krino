@@ -44,7 +44,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private final ObjectMapper objectMapper;
 
     @Override
-    protected void doFilterInternal(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response,
+    protected void doFilterInternal(@NonNull HttpServletRequest request,
+                                    @NonNull HttpServletResponse response,
                                     @NonNull FilterChain chain) throws ServletException, IOException {
         RateLimiter limiter = limiterFor(request.getMethod(), request.getRequestURI());
         if (limiter == null) {
@@ -86,8 +87,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
         return null;
     }
 
-    private void writeRateLimitedResponse(HttpServletRequest request, HttpServletResponse response,
-                                          long retryAfterSeconds) throws IOException {
+    private void writeRateLimitedResponse(HttpServletRequest request, HttpServletResponse response, long retryAfterSeconds) throws IOException {
         ProblemDetail problem = problemDetailFactory.buildProblemDetail(
                 ErrorCode.RATE_LIMITED,
                 "Too many requests. Please wait before trying again.",

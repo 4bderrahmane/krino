@@ -57,9 +57,7 @@ public class JobController {
 
     @PutMapping("/{publicId}")
     @PreAuthorize("hasAuthority('job:update')")
-    public ResponseEntity<JobResponseDTO> updateJob(@PathVariable UUID publicId,
-                                                    @Validated(ValidationGroups.FullUpdate.class)
-                                                    @RequestBody JobUpdateDTO jobUpdateDTO) {
+    public ResponseEntity<JobResponseDTO> updateJob(@PathVariable UUID publicId, @Validated(ValidationGroups.FullUpdate.class) @RequestBody JobUpdateDTO jobUpdateDTO) {
         JobResponseDTO updatedJob = jobService.updateJob(publicId, jobUpdateDTO);
         return ResponseEntity.ok(updatedJob);
     }
