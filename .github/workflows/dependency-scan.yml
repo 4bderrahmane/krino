@@ -15,7 +15,7 @@ jobs:
     name: OSV-Scanner
     # Checks direct and transitive dependencies against osv.dev. A finding fails the run
     # and is listed under Security > Code scanning.
-    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.8.0
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.8.1
     permissions:
       actions: read
       contents: read
